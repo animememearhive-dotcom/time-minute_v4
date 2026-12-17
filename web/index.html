@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru" data-theme="dec">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#140c02">
+  <meta name="description" content="DayLeft — сколько осталось до конца дня, месяца и года.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DayLeft">
+  <title>DayLeft</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="app">
+    <section class="stage" id="stage">
+      <div class="ouro" aria-hidden="true"><canvas id="ouro"></canvas></div>
+
+      <div class="clock">
+        <div class="scope-title" id="scopeTitle">До конца дня</div>
+        <div class="timer" id="timer" role="timer" aria-live="off"></div>
+        <div class="base-name" id="baseName"></div>
+        <div class="progress" id="progress"></div>
+        <div class="hint">Коснитесь экрана — сменится система счисления</div>
+      </div>
+    </section>
+
+    <aside class="panel" id="panel" data-nocycle aria-label="Цитаты и режимы">
+      <button class="handle" id="handle" type="button" aria-expanded="false" aria-controls="panelBody">
+        <span class="grip"></span>
+        <span class="handle-label">Цитаты <span class="chev">▴</span></span>
+      </button>
+
+      <div class="panel-body" id="panelBody">
+        <div class="controls">
+          <div class="ctl-label">Система счисления</div>
+          <div class="seg" id="segSystem" role="group" aria-label="Система счисления"></div>
+          <div class="ctl-label">Период</div>
+          <div class="seg" id="segScope" role="group" aria-label="Период"></div>
+        </div>
+
+        <figure class="quote-card">
+          <div class="quote-viewport" id="quoteView" aria-live="polite"></div>
+          <div class="quote-nav">
+            <button type="button" id="prevQ" aria-label="Предыдущая цитата">‹</button>
+            <span id="quoteCount" class="count"></span>
+            <button type="button" id="nextQ" aria-label="Следующая цитата">›</button>
+          </div>
+        </figure>
+      </div>
+    </aside>
+  </main>
+
+  <div id="ripples" aria-hidden="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

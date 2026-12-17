@@ -1,0 +1,13 @@
+{
+  "name": "dayleft",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DayLeft PWA — time left in the day/month/year, in four number systems.",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/validate.mjs && node scripts/build.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
